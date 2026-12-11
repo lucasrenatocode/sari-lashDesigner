@@ -6,6 +6,7 @@ import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { PocketWatch } from '../art/PocketWatch'
 import { RabbitPeek } from '../art/RabbitPeek'
 import { rng } from '../art/scene-utils'
+import { BowScatter, GrinFrame } from '../art/Studio'
 import { WhatsAppIcon } from '../art/Ornaments'
 import '../../styles/care.css'
 
@@ -13,7 +14,7 @@ import '../../styles/care.css'
 function Tree({ mirror = false }: { mirror?: boolean }) {
   return (
     <svg className={`care__tree ${mirror ? 'care__tree--r' : ''}`} viewBox="0 0 420 1000" preserveAspectRatio="xMinYMax meet" aria-hidden="true">
-      <g fill="none" stroke="#06150e" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="#12090b" strokeLinecap="round" strokeLinejoin="round">
         <path d="M60 1000 C 80 860 20 780 90 660 C 150 560 110 460 170 330 C 200 270 190 190 240 120" strokeWidth="84" />
         <path d="M120 700 C 200 660 270 690 340 620" strokeWidth="30" />
         <path d="M150 520 C 230 500 300 440 372 450" strokeWidth="24" />
@@ -22,7 +23,7 @@ function Tree({ mirror = false }: { mirror?: boolean }) {
         <path d="M340 620 C 360 600 380 590 410 596" strokeWidth="10" />
         <path d="M372 450 C 388 430 400 424 416 428" strokeWidth="8" />
       </g>
-      <g fill="none" stroke="#1d4a37" strokeWidth="2" strokeLinecap="round" opacity=".6">
+      <g fill="none" stroke="#491e28" strokeWidth="2" strokeLinecap="round" opacity=".6">
         <path d="M76 980 C 92 860 36 780 104 660 C 164 560 124 460 184 330" />
         <path d="M128 692 C 204 654 268 684 336 612" />
       </g>
@@ -92,6 +93,18 @@ export function Care() {
 
   return (
     <section ref={root} className="section section--dark care" id="manutencao" aria-labelledby="care-title">
+      <BowScatter
+        prefix="cb"
+        dark
+        items={[
+          { l: '4%', t: '10%', w: 58, rot: -18 },
+          { r: '5%', t: '6%', w: 66, rot: 14 },
+          { r: '3%', t: '44%', w: 44, rot: -26, tone: 'rose' },
+          { l: '2%', t: '48%', w: 46, rot: 22 },
+          { r: '30%', b: '4%', w: 40, rot: 16 },
+        ]}
+      />
+      <GrinFrame className="deco deco-grin" uid="cg" />
       <div className="care__scene" aria-hidden="true">
         <div className="care__glow" />
         <Tree />

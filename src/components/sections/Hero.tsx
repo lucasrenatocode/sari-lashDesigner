@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { BowScatter, RoseVine } from '../art/Studio'
 import { gsap, ScrollTrigger } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { HeroScene, SCENE } from '../art/HeroScene'
@@ -161,6 +162,19 @@ export function Hero() {
         <HeroScene viewBox={`${vb.x} ${vb.y} ${vb.w} ${vb.h}`} />
       </div>
       <div className="hero__veil" />
+      <BowScatter
+        prefix="hb"
+        dark
+        items={[
+          { r: '6%', t: '9%', w: 70, rot: 18 },
+          { r: '27%', t: '13%', w: 44, rot: -24 },
+          { r: '13%', t: '46%', w: 56, rot: -12 },
+          { l: '47%', t: '7%', w: 38, rot: 10, tone: 'rose' },
+          { r: '2.5%', t: '70%', w: 50, rot: 30 },
+          { l: '41%', b: '9%', w: 36, rot: 22 },
+        ]}
+      />
+      <RoseVine className="deco deco-rose deco-rose--a" uid="hv" />
 
       <div className="container hero__inner">
         <div className="hero__copy">

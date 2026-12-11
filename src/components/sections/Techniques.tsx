@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { TECHNIQUES, formatBRL } from '../../data/techniques'
 import { useTechnique } from '../../lib/technique-context'
+import { BowScatter, RoseVine, TopHat, SignPost } from '../art/Studio'
 import { ArrowIcon, CornerFlourish, DiamondIcon, KeyIcon, SpadeIcon, TeaCupIcon } from '../art/Ornaments'
 import { gsap } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
@@ -69,6 +70,20 @@ export function Techniques() {
 
   return (
     <section ref={section} className="section section--light tech" id="tecnicas" aria-labelledby="tech-title">
+      <BowScatter
+        prefix="tb"
+        items={[
+          { l: '1%', t: '12%', w: 54, rot: -20 },
+          { r: '3%', t: '8%', w: 64, rot: 16 },
+          { l: '46%', t: '3%', w: 38, rot: 8 },
+          { r: '2%', t: '48%', w: 46, rot: -30 },
+          { l: '1%', t: '54%', w: 42, rot: 24, tone: 'rose' },
+          { r: '22%', b: '3%', w: 50, rot: -12 },
+        ]}
+      />
+      <RoseVine className="deco deco-rose deco-rose--a" uid="tv" />
+      <TopHat className="deco deco-hat" uid="tt" />
+      <SignPost className="deco deco-sign" />
       <div className="tech__orns" aria-hidden="true">
         <TeaCupIcon className="tech__orn tech__orn--cup" />
         <KeyIcon className="tech__orn tech__orn--key" />

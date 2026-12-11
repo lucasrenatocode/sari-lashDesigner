@@ -2,7 +2,7 @@
   padding: clamp(84px, 10vw, 140px) 0;
   background:
     radial-gradient(70% 60% at 85% 0%, rgba(201, 164, 92, 0.12), transparent 60%),
-    radial-gradient(60% 50% at 0% 100%, rgba(111, 139, 148, 0.14), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(144, 122, 115, 0.14), transparent 60%),
     var(--ivory);
 }
 .xp__spark {
@@ -183,7 +183,7 @@
 
 /* 4 — flor, azul acinzentado */
 .xp__card--cuidado .xp__face {
-  background: #3b5a62;
+  background: #5e463f;
   color: var(--ivory);
   border-radius: 18px 18px 140px 18px;
 }

@@ -102,13 +102,13 @@ export function Flower({
       <g className="sway" style={{ animationDelay: `${delay}s` }}>
         <path
           d={`M0 0 C ${lean * 0.1} ${-h * 0.35}, ${lean * 0.9} ${-h * 0.6}, ${topX} ${topY}`}
-          stroke="#2f6a4c"
+          stroke="#69303e"
           strokeWidth="6"
           fill="none"
           strokeLinecap="round"
         />
-        <path d={`M${lean * 0.25} ${-h * 0.3} C ${-50} ${-h * 0.4}, ${-70} ${-h * 0.3}, ${-84} ${-h * 0.18} C ${-50} ${-h * 0.2}, ${-20} ${-h * 0.22}, ${lean * 0.25} ${-h * 0.3} Z`} fill="#2c7050" />
-        <path d={`M${lean * 0.5} ${-h * 0.5} C ${60} ${-h * 0.58}, ${84} ${-h * 0.5}, ${96} ${-h * 0.38} C ${60} ${-h * 0.4}, ${30} ${-h * 0.42}, ${lean * 0.5} ${-h * 0.5} Z`} fill="#256046" />
+        <path d={`M${lean * 0.25} ${-h * 0.3} C ${-50} ${-h * 0.4}, ${-70} ${-h * 0.3}, ${-84} ${-h * 0.18} C ${-50} ${-h * 0.2}, ${-20} ${-h * 0.22}, ${lean * 0.25} ${-h * 0.3} Z`} fill="#6e2e3d" />
+        <path d={`M${lean * 0.5} ${-h * 0.5} C ${60} ${-h * 0.58}, ${84} ${-h * 0.5}, ${96} ${-h * 0.38} C ${60} ${-h * 0.4}, ${30} ${-h * 0.42}, ${lean * 0.5} ${-h * 0.5} Z`} fill="#5f2634" />
         <g transform={`translate(${topX} ${topY})`}>
           <g fill={`url(#${uid}-petal)`} stroke="#f1dca0" strokeWidth=".8" strokeOpacity=".5">
             {[-60, -30, 0, 30, 60].map((a) => (
@@ -139,7 +139,7 @@ export function GuardCard({
   s?: number
 }) {
   const red = suit === 'heart' || suit === 'diamond'
-  const ink = red ? '#9a2f45' : '#1c2b26'
+  const ink = red ? '#9a2f45' : '#281f21'
   const pip = {
     spade: 'M0 -16 C 16 -2, 18 10, 8 12 C 4 12, 1 10, 0 8 C 1 14, 3 18, 8 20 L-8 20 C -3 18, -1 14, 0 8 C -1 10, -4 12, -8 12 C -18 10, -16 -2, 0 -16 Z',
     heart: 'M0 18 C -22 2, -16 -14, -6 -14 C -2 -14, 0 -10, 0 -8 C 0 -10, 2 -14, 6 -14 C 16 -14, 22 2, 0 18 Z',
@@ -181,9 +181,9 @@ export function SceneDefs({ uid }: { uid: string }) {
         <stop offset="1" stopColor="#35101c" />
       </radialGradient>
       <radialGradient id={`${uid}-capBlue`} cx=".4" cy=".25" r=".95">
-        <stop offset="0" stopColor="#7d9ea8" />
-        <stop offset=".6" stopColor="#4b6d78" />
-        <stop offset="1" stopColor="#1f3841" />
+        <stop offset="0" stopColor="#a48981" />
+        <stop offset=".6" stopColor="#74584f" />
+        <stop offset="1" stopColor="#3e2922" />
       </radialGradient>
       <linearGradient id={`${uid}-petal`} x1="0" y1="1" x2="0" y2="0">
         <stop offset="0" stopColor="#d9bc7e" />

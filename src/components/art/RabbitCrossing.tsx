@@ -63,7 +63,7 @@ export function RabbitCrossing() {
       <svg className="crossing__hedge" viewBox="0 0 1600 70" preserveAspectRatio="none">
         <path
           d="M0 0 H1600 V30 C1560 62 1500 62 1460 30 C1420 62 1360 62 1320 30 C1280 62 1220 62 1180 30 C1140 62 1080 62 1040 30 C1000 62 940 62 900 30 C860 62 800 62 760 30 C720 62 660 62 620 30 C580 62 520 62 480 30 C440 62 380 62 340 30 C300 62 240 62 200 30 C160 62 100 62 60 30 C40 52 20 56 0 40 Z"
-          fill="#07130e"
+          fill="#11090b"
         />
       </svg>
       <div className="crossing__ground" />

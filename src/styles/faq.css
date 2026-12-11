@@ -33,10 +33,10 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgba(29, 42, 36, 0.28);
+  border-top: 1px solid rgba(39, 32, 33, 0.28);
 }
 .faq__item {
-  border-bottom: 1px solid rgba(29, 42, 36, 0.28);
+  border-bottom: 1px solid rgba(39, 32, 33, 0.28);
 }
 .faq__item h3 {
   font-family: var(--sans);
@@ -144,7 +144,7 @@
   box-shadow:
     inset 0 0 0 6px var(--ivory),
     inset 0 0 0 7px rgba(138, 106, 46, 0.3),
-    0 26px 50px -34px rgba(29, 42, 36, 0.6);
+    0 26px 50px -34px rgba(39, 32, 33, 0.6);
 }
 .faq__notice h3 {
   font-size: 1.8rem;
@@ -158,12 +158,12 @@
   list-style: none;
   margin: 18px 0 0;
   padding: 0;
-  border-top: 1px solid rgba(29, 42, 36, 0.16);
+  border-top: 1px solid rgba(39, 32, 33, 0.16);
 }
 .faq__notice li {
   position: relative;
   padding: 14px 0 14px 22px;
-  border-bottom: 1px solid rgba(29, 42, 36, 0.16);
+  border-bottom: 1px solid rgba(39, 32, 33, 0.16);
   font-size: 0.98rem;
 }
 .faq__notice li:last-child {

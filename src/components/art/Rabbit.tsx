@@ -44,8 +44,8 @@ export const Rabbit = forwardRef<SVGGElement | SVGSVGElement, Props>(function Ra
           <stop offset="1" stopColor="#561624" />
         </linearGradient>
         <linearGradient id={g('vest')} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2f7068" />
-          <stop offset="1" stopColor="#173f3b" />
+          <stop offset="0" stopColor="#6a4236" />
+          <stop offset="1" stopColor="#3b221b" />
         </linearGradient>
         <linearGradient id={g('gold')} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#f1dca0" />

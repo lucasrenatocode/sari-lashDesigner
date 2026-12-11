@@ -30,8 +30,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(5, 15, 10, 0.82) 0%, rgba(5, 15, 10, 0.5) 38%, rgba(5, 15, 10, 0) 62%),
-    linear-gradient(180deg, rgba(5, 15, 10, 0.55) 0%, rgba(5, 15, 10, 0) 26%);
+    linear-gradient(90deg, rgba(13, 7, 8, 0.82) 0%, rgba(13, 7, 8, 0.5) 38%, rgba(13, 7, 8, 0) 62%),
+    linear-gradient(180deg, rgba(13, 7, 8, 0.55) 0%, rgba(13, 7, 8, 0) 26%);
 }
 
 .hero__inner {
@@ -116,7 +116,7 @@
 @media (max-width: 760px) {
   .hero__veil {
     background:
-      linear-gradient(180deg, rgba(5, 15, 10, 0.88) 0%, rgba(5, 15, 10, 0.62) 42%, rgba(5, 15, 10, 0) 66%);
+      linear-gradient(180deg, rgba(13, 7, 8, 0.88) 0%, rgba(13, 7, 8, 0.62) 42%, rgba(13, 7, 8, 0) 66%);
   }
   .hero__inner {
     padding-top: 104px;

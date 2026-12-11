@@ -1,7 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import { ClockIcon, EyeIcon, FlowerIcon, HeartIcon, KeyIcon, BowIcon } from '../art/Ornaments'
+import { BowScatter, RoseVine, GildedFrame } from '../art/Studio'
+import { ClockIcon, EyeIcon, FlowerIcon, HeartIcon, KeyIcon } from '../art/Ornaments'
 import '../../styles/experience.css'
 
 /** Textos curtos, sem qualificações ou promessas além do que consta na tabela e no fluxo do site. */
@@ -84,8 +85,18 @@ export function Experience() {
 
   return (
     <section ref={root} className="section section--ivory xp" id="experiencia" aria-labelledby="xp-title">
-      <BowIcon className="xp__spark xp__spark--a" uid="xp-a" />
-      <BowIcon className="xp__spark xp__spark--b" tone="rose" uid="xp-b" />
+      <BowScatter
+        prefix="xb"
+        items={[
+          { l: '2%', t: '6%', w: 56, rot: -16 },
+          { r: '24%', t: '4%', w: 44, rot: 20, tone: 'rose' },
+          { r: '2%', t: '52%', w: 60, rot: -22 },
+          { l: '40%', b: '3%', w: 42, rot: 12 },
+          { r: '30%', b: '6%', w: 50, rot: -8 },
+        ]}
+      />
+      <GildedFrame className="deco deco-frame" uid="xg" />
+      <RoseVine className="deco deco-rose deco-rose--a" uid="xv" />
       <div className="container">
         <div className="xp__head">
           <p className="eyebrow">A experiência</p>

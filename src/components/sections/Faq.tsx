@@ -3,6 +3,7 @@ import { FAQ } from '../../data/faq'
 import { whatsappLink } from '../../config'
 import { gsap } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
+import { BowScatter, RoseVine, CastleScene } from '../art/Studio'
 import { WhatsAppIcon } from '../art/Ornaments'
 import { RabbitPeek } from '../art/RabbitPeek'
 import '../../styles/faq.css'
@@ -58,6 +59,17 @@ export function Faq() {
 
   return (
     <section ref={root} className="section section--sage faq" id="faq" aria-labelledby="faq-title">
+      <BowScatter
+        prefix="fb"
+        items={[
+          { l: '3%', t: '5%', w: 52, rot: -14 },
+          { r: '5%', t: '30%', w: 46, rot: 24 },
+          { l: '44%', t: '3%', w: 40, rot: 8, tone: 'rose' },
+          { r: '3%', b: '12%', w: 56, rot: -18 },
+        ]}
+      />
+      <RoseVine className="deco deco-rose deco-rose--a" uid="fv" />
+      <CastleScene className="deco-castle" />
       <div className="container faq__grid">
         <div className="faq__intro">
           <h2 className="display" id="faq-title">

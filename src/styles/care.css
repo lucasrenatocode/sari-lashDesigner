@@ -1,6 +1,6 @@
 .care {
   padding: clamp(84px, 11vw, 150px) 0 clamp(110px, 12vw, 170px);
-  background: radial-gradient(120% 80% at 50% 0%, #11301f 0%, #0b2016 45%, #07130e 100%);
+  background: radial-gradient(120% 80% at 50% 0%, #2a171c 0%, #1c0f12 45%, #11090b 100%);
 }
 .care__scene {
   position: absolute;

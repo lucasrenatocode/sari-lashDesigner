@@ -1,11 +1,22 @@
 import { Link } from 'react-router-dom'
 import { INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsappLink } from '../config'
+import { BowScatter, CrownIcon } from './art/Studio'
 import { InstagramIcon, WhatsAppIcon, ClockIcon, BowIcon } from './art/Ornaments'
 import '../styles/footer.css'
 
 export function Footer() {
   return (
     <footer className="footer">
+      <CrownIcon className="footer__crown" />
+      <BowScatter
+        prefix="ftb"
+        dark
+        items={[
+          { l: '2%', t: '10%', w: 40, rot: -18 },
+          { r: '3%', t: '8%', w: 48, rot: 16 },
+          { r: '34%', b: '16%', w: 34, rot: -10, tone: 'rose' },
+        ]}
+      />
       <div className="container footer__grid">
         <div className="footer__brand">
           <img className="footer__logo-img" src="/images/logo-sari-duarte-lash.png" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="1000" height="667" loading="lazy" />

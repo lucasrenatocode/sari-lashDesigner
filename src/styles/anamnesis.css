@@ -1,6 +1,6 @@
 .anm {
   padding: clamp(90px, 11vw, 150px) 0 clamp(90px, 11vw, 150px);
-  background: radial-gradient(110% 70% at 20% 0%, #14392a 0%, #0b2016 50%, #060f0b 100%);
+  background: radial-gradient(110% 70% at 20% 0%, #38151d 0%, #1c0f12 50%, #0d0809 100%);
 }
 .anm__bg {
   position: absolute;
@@ -8,7 +8,7 @@
   z-index: -1;
   background:
     radial-gradient(40% 40% at 22% 62%, rgba(227, 201, 141, 0.16), transparent 70%),
-    radial-gradient(30% 30% at 90% 10%, rgba(111, 139, 148, 0.12), transparent 70%);
+    radial-gradient(30% 30% at 90% 10%, rgba(144, 122, 115, 0.12), transparent 70%);
   pointer-events: none;
 }
 .anm__grid {
@@ -113,7 +113,7 @@
 .anm__bar {
   height: 2px;
   margin: 14px 0 26px;
-  background: rgba(29, 42, 36, 0.12);
+  background: rgba(39, 32, 33, 0.12);
 }
 .anm__bar span {
   display: block;
@@ -160,7 +160,7 @@
   min-height: 52px;
   padding: 12px 16px;
   border-radius: 12px;
-  border: 1px solid rgba(29, 42, 36, 0.28);
+  border: 1px solid rgba(39, 32, 33, 0.28);
   background: #fff;
   font-size: 16px;
   transition:
@@ -201,7 +201,7 @@
   margin: 0;
   min-width: 0;
   padding-bottom: 18px;
-  border-bottom: 1px solid rgba(29, 42, 36, 0.12);
+  border-bottom: 1px solid rgba(39, 32, 33, 0.12);
 }
 .yn legend {
   padding: 0;
@@ -230,7 +230,7 @@
   min-height: 46px;
   padding: 0 20px;
   border-radius: 999px;
-  border: 1px solid rgba(29, 42, 36, 0.3);
+  border: 1px solid rgba(39, 32, 33, 0.3);
   background: #fff;
   font-weight: 600;
   transition:
@@ -295,7 +295,7 @@
   height: 24px;
   margin-top: 1px;
   border-radius: 7px;
-  border: 1.5px solid rgba(29, 42, 36, 0.5);
+  border: 1.5px solid rgba(39, 32, 33, 0.5);
   background: #fff;
   position: relative;
   transition:
@@ -363,7 +363,7 @@
 }
 .anm .btn--ghost {
   --btn-fg: var(--text-dark);
-  --btn-bd: rgba(29, 42, 36, 0.35);
+  --btn-bd: rgba(39, 32, 33, 0.35);
 }
 
 /* concluído */

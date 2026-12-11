@@ -180,7 +180,7 @@
   background: var(--forest);
   color: var(--ivory);
   border-color: var(--forest);
-  box-shadow: 0 16px 34px -18px rgba(7, 19, 14, 0.8);
+  box-shadow: 0 16px 34px -18px rgba(17, 9, 11, 0.8);
 }
 .tech__item.is-active .tech__name em,
 .tech__item.is-active .tech__num,
@@ -266,7 +266,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 19, 14, 0.28), transparent 26%, transparent 70%, rgba(7, 19, 14, 0.38));
+  background: linear-gradient(180deg, rgba(17, 9, 11, 0.28), transparent 26%, transparent 70%, rgba(17, 9, 11, 0.38));
   pointer-events: none;
 }
 .tech__counter {

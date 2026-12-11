@@ -47,10 +47,10 @@ export const FichaDoor = forwardRef<SVGSVGElement>(function FichaDoor(_, ref) {
       <ellipse className="fd-halo" cx={cx} cy={gy - h * 0.55} rx="230" ry="260" fill="url(#fd-halo)" opacity=".35" />
 
       {/* arco */}
-      <path d={outer(52)} fill="#0a2016" stroke="#c9a45c" strokeOpacity=".5" strokeWidth="1.5" />
-      <path d={outer(26)} fill="#06140e" stroke="#c9a45c" strokeOpacity=".85" strokeWidth="2" />
+      <path d={outer(52)} fill="#1c0e11" stroke="#c9a45c" strokeOpacity=".5" strokeWidth="1.5" />
+      <path d={outer(26)} fill="#11090b" stroke="#c9a45c" strokeOpacity=".85" strokeWidth="2" />
       {/* folhagem do arco */}
-      <g fill="#14412f" opacity=".9">
+      <g fill="#40151f" opacity=".9">
         {[-1, 1].map((side) =>
           Array.from({ length: 7 }, (_, i) => (
             <ellipse
@@ -68,8 +68,8 @@ export const FichaDoor = forwardRef<SVGSVGElement>(function FichaDoor(_, ref) {
       {/* interior iluminado */}
       <g clipPath="url(#fd-clip)">
         <rect x={x0} y={gy - h - w / 2} width={w} height={h + w / 2} fill="url(#fd-light)" />
-        <path d={`M${x0} ${gy - 70} C ${x0 + 40} ${gy - 100}, ${cx} ${gy - 80}, ${x1} ${gy - 110} V${gy} H${x0} Z`} fill="#3d8a73" opacity=".55" />
-        <path d={`M${x0} ${gy - 40} C ${x0 + 50} ${gy - 66}, ${cx + 20} ${gy - 46}, ${x1} ${gy - 70} V${gy} H${x0} Z`} fill="#1e5a49" opacity=".7" />
+        <path d={`M${x0} ${gy - 70} C ${x0 + 40} ${gy - 100}, ${cx} ${gy - 80}, ${x1} ${gy - 110} V${gy} H${x0} Z`} fill="#883f50" opacity=".55" />
+        <path d={`M${x0} ${gy - 40} C ${x0 + 50} ${gy - 66}, ${cx + 20} ${gy - 46}, ${x1} ${gy - 70} V${gy} H${x0} Z`} fill="#591f2d" opacity=".7" />
         <path d={`M${cx - 12} ${gy} L${cx - 2} ${gy - 62} L${cx + 10} ${gy - 62} L${cx + 24} ${gy} Z`} fill="#f6eed9" opacity=".65" />
         <g className="fd-rays" opacity="0">
           <path d={`M${cx} ${gy - 120} L${cx - 250} ${gy + 60} L${cx - 130} ${gy + 60} Z`} fill="#fff6d8" opacity=".25" />
@@ -97,7 +97,7 @@ export const FichaDoor = forwardRef<SVGSVGElement>(function FichaDoor(_, ref) {
         </g>
       </g>
 
-      <rect x={x0 - 66} y={gy - 4} width={w + 132} height="11" rx="2" fill="#1b3a2d" stroke="#c9a45c" strokeOpacity=".4" />
+      <rect x={x0 - 66} y={gy - 4} width={w + 132} height="11" rx="2" fill="#391c23" stroke="#c9a45c" strokeOpacity=".4" />
       <ellipse className="fd-spill" cx={cx} cy={gy + 26} rx="230" ry="32" fill="url(#fd-spill)" opacity="0" />
     </svg>
   )

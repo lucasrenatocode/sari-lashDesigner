@@ -1,0 +1,215 @@
+/* Decorações do estúdio: laços, rosas, moldura, chapéu, placas, castelo */
+.hero,
+.tech,
+.care,
+.xp,
+.faq,
+.anm,
+.footer {
+  isolation: isolate;
+}
+.deco {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+.bowscatter {
+  inset: 0;
+  overflow: hidden;
+}
+.sbow {
+  position: absolute;
+  display: block;
+  animation: sbow-float 7s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  filter: drop-shadow(0 6px 8px rgba(13, 7, 8, 0.28));
+}
+.sbow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bowscatter--dark .sbow {
+  filter: drop-shadow(0 0 10px rgba(227, 201, 141, 0.32));
+}
+.bowscatter--dark .sbow svg path[stroke],
+.bowscatter--dark .sbow svg rect[stroke] {
+  stroke-opacity: 1;
+}
+@keyframes sbow-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -9px;
+  }
+}
+
+.deco-rose {
+  width: clamp(200px, 26vw, 360px);
+  height: auto;
+}
+.deco-frame {
+  width: clamp(120px, 14vw, 200px);
+  height: auto;
+  filter: drop-shadow(0 14px 22px rgba(13, 7, 8, 0.3));
+}
+.deco-hat {
+  width: clamp(80px, 9vw, 120px);
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(13, 7, 8, 0.3));
+}
+.deco-sign {
+  width: clamp(100px, 11vw, 150px);
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(13, 7, 8, 0.28));
+}
+
+/* Hero */
+.hero .deco-rose--a {
+  right: 2%;
+  top: 11%;
+  width: clamp(160px, 20vw, 280px);
+  rotate: 8deg;
+  opacity: 0.95;
+}
+/* Técnicas */
+.tech .deco-hat {
+  left: 2%;
+  bottom: 5%;
+  rotate: -12deg;
+}
+.tech .deco-sign {
+  right: 1.5%;
+  bottom: 3%;
+}
+.tech .deco-rose--a {
+  left: 34%;
+  bottom: 0.5%;
+  width: clamp(180px, 20vw, 280px);
+  opacity: 0.95;
+}
+/* Cuidados (escuro) */
+.care .deco-grin {
+  width: clamp(100px, 11vw, 150px);
+  right: 4%;
+  bottom: 4%;
+  opacity: 0.95;
+}
+/* Experiência */
+.xp .deco-frame {
+  right: 6%;
+  top: 6%;
+  rotate: 5deg;
+}
+.xp .deco-rose--a {
+  left: -26px;
+  bottom: 3%;
+  rotate: -6deg;
+  opacity: 0.95;
+}
+/* FAQ */
+.faq .deco-castle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  width: min(86%, 560px);
+  height: auto;
+  opacity: 0.9;
+  z-index: -1;
+}
+.faq .deco-rose--a {
+  right: -10px;
+  top: -34px;
+  width: 210px;
+  rotate: 172deg;
+}
+/* Ficha (escuro) */
+.anm .deco-rose--a {
+  left: -26px;
+  bottom: 2%;
+  rotate: -8deg;
+  opacity: 0.85;
+}
+/* Rodapé */
+.footer {
+  position: relative;
+}
+.footer__crown {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  translate: -50% 0;
+  width: 62px;
+  height: auto;
+  filter: drop-shadow(0 4px 10px rgba(227, 201, 141, 0.35));
+}
+
+@media (max-width: 900px) {
+  .xp .deco-frame,
+  .tech .deco-sign,
+  .tech .deco-hat {
+    display: none;
+  }
+  .hero .deco-rose--a {
+    top: 6%;
+    opacity: 0.75;
+  }
+  .deco-rose {
+    width: 190px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sbow {
+    animation: none;
+  }
+}
+
+/* Seções com cenário próprio: laços acima do cenário e abaixo do conteúdo */
+.hero .deco {
+  z-index: 1;
+}
+.hero__copy {
+  position: relative;
+  z-index: 2;
+}
+.care .deco,
+.anm .deco {
+  z-index: 0;
+}
+.care__inner,
+.anm > .container {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 720px) {
+  .hero .bowscatter {
+    opacity: 0.5;
+  }
+}
+
+/* Em fundos escuros o ramo e as folhas ficam num tom vinho claro, para aparecerem */
+.hero .deco-rose path[fill='#140a0c'],
+.anm .deco-rose path[fill='#140a0c'] {
+  fill: #5a2a3a;
+}
+.hero .deco-rose path[stroke='#140a0c'],
+.anm .deco-rose path[stroke='#140a0c'] {
+  stroke: #6b3243;
+}
+
+/* Celular: laços mais discretos para não competir com o texto */
+@media (max-width: 720px) {
+  .sbow {
+    opacity: 0.38;
+    scale: 0.8;
+  }
+  .sbow:nth-child(n + 4) {
+    display: none;
+  }
+  .hero .bowscatter {
+    opacity: 1;
+  }
+}

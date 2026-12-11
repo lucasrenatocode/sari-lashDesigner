@@ -33,7 +33,7 @@ function FarTrees() {
   return (
     <g>
       {trees.map((t, i) => (
-        <g key={i} fill={t.tone > 0.5 ? '#0b2118' : '#0d281d'}>
+        <g key={i} fill={t.tone > 0.5 ? '#1d0f12' : '#231216'}>
           <path d={t.d} />
           {t.canopy.map((c, j) => (
             <circle key={j} cx={c.cx} cy={c.cy} r={c.r} />
@@ -64,7 +64,7 @@ function Hedge() {
       <clipPath id={`${UID}-wallClip`}>
         <path d={wall} />
       </clipPath>
-      <path d={wall} fill="#0f3023" />
+      <path d={wall} fill="#29161a" />
       <g clipPath={`url(#${UID}-wallClip)`}>
         {leaves.map((l, i) => (
           <ellipse
@@ -74,7 +74,7 @@ function Hedge() {
             rx={l.rx}
             ry={l.ry}
             transform={`rotate(${l.rot} ${l.x} ${l.y})`}
-            fill={l.tone > 0.66 ? '#1a4a35' : l.tone > 0.33 ? '#0b2519' : '#154030'}
+            fill={l.tone > 0.66 ? '#491b26' : l.tone > 0.33 ? '#201014' : '#3f1620'}
             opacity={0.85}
           />
         ))}
@@ -131,14 +131,14 @@ function Door() {
       {/* arco de folhagem */}
       <path
         d={`M${x0 - 46} ${y} V${y - h} A${w / 2 + 46} ${w / 2 + 46} 0 0 1 ${x1 + 46} ${y - h} V${y} Z`}
-        fill="#0a2016"
+        fill="#1c0e11"
         stroke="#c9a45c"
         strokeOpacity=".5"
         strokeWidth="1.5"
       />
       <path
         d={`M${x0 - 22} ${y} V${y - h} A${w / 2 + 22} ${w / 2 + 22} 0 0 1 ${x1 + 22} ${y - h} V${y} Z`}
-        fill="#06140e"
+        fill="#11090b"
         stroke="#c9a45c"
         strokeOpacity=".8"
         strokeWidth="2"
@@ -151,8 +151,8 @@ function Door() {
       <g clipPath={`url(#${UID}-doorClip)`}>
         <rect x={x0} y={y - h - w / 2} width={w} height={h + w / 2} fill={`url(#${UID}-doorLight)`} />
         <g className="door-beyond" opacity=".95">
-          <path d={`M${x0} ${y - 60} C ${x0 + 30} ${y - 84}, ${x - 10} ${y - 70}, ${x1} ${y - 96} V${y} H${x0} Z`} fill="#3d8a73" opacity=".55" />
-          <path d={`M${x0} ${y - 36} C ${x0 + 40} ${y - 58}, ${x + 20} ${y - 40}, ${x1} ${y - 62} V${y} H${x0} Z`} fill="#1e5a49" opacity=".7" />
+          <path d={`M${x0} ${y - 60} C ${x0 + 30} ${y - 84}, ${x - 10} ${y - 70}, ${x1} ${y - 96} V${y} H${x0} Z`} fill="#883f50" opacity=".55" />
+          <path d={`M${x0} ${y - 36} C ${x0 + 40} ${y - 58}, ${x + 20} ${y - 40}, ${x1} ${y - 62} V${y} H${x0} Z`} fill="#591f2d" opacity=".7" />
           <path d={`M${x - 10} ${y} L${x - 2} ${y - 52} L${x + 8} ${y - 52} L${x + 20} ${y} Z`} fill="#f6eed9" opacity=".65" />
         </g>
         <g className="door-rays" opacity=".0">
@@ -191,7 +191,7 @@ function Door() {
       </g>
 
       {/* degrau */}
-      <rect x={x0 - 58} y={y - 4} width={w + 116} height="10" rx="2" fill="#1b3a2d" stroke="#c9a45c" strokeOpacity=".4" />
+      <rect x={x0 - 58} y={y - 4} width={w + 116} height="10" rx="2" fill="#391c23" stroke="#c9a45c" strokeOpacity=".4" />
       {/* luz derramada no chão */}
       <ellipse className="door-spill" cx={x} cy={y + 22} rx="200" ry="30" fill={`url(#${UID}-spill)`} opacity="0" />
     </g>
@@ -203,7 +203,7 @@ function HangingKey({ x }: { x: number }) {
   return (
     <g transform={`translate(${x} -120)`}>
       <g className="swing" style={{ transformOrigin: '0px 0px' }}>
-        <path d="M0 0 C 14 90, -16 190, 0 300" stroke="#2f6a4c" strokeWidth="5" fill="none" strokeLinecap="round" />
+        <path d="M0 0 C 14 90, -16 190, 0 300" stroke="#69303e" strokeWidth="5" fill="none" strokeLinecap="round" />
         <g transform="translate(0 300)">
           <circle r="22" fill="none" stroke={`url(#${UID}-brass)`} strokeWidth="7" />
           <circle r="9" fill="none" stroke={`url(#${UID}-brass)`} strokeWidth="3" />
@@ -241,21 +241,21 @@ export function HeroScene({ viewBox }: { viewBox: string }) {
       <SceneDefs uid={UID} />
       <defs>
         <linearGradient id={`${UID}-sky`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#050f0a" />
-          <stop offset=".5" stopColor="#0c2519" />
-          <stop offset="1" stopColor="#1b4a38" />
+          <stop offset="0" stopColor="#0d0708" />
+          <stop offset=".5" stopColor="#201114" />
+          <stop offset="1" stopColor="#491c27" />
         </linearGradient>
         <linearGradient id={`${UID}-fog`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1b4a38" stopOpacity="0" />
-          <stop offset="1" stopColor="#1b4a38" stopOpacity=".85" />
+          <stop offset="0" stopColor="#491c27" stopOpacity="0" />
+          <stop offset="1" stopColor="#491c27" stopOpacity=".85" />
         </linearGradient>
         <linearGradient id={`${UID}-hedgeShade`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#000" stopOpacity="0" />
           <stop offset="1" stopColor="#000" stopOpacity=".55" />
         </linearGradient>
         <linearGradient id={`${UID}-ground`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#10301f" />
-          <stop offset="1" stopColor="#050f0a" />
+          <stop offset="0" stopColor="#2a161b" />
+          <stop offset="1" stopColor="#0d0708" />
         </linearGradient>
         <linearGradient id={`${UID}-horizonShade`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#000" stopOpacity=".5" />
