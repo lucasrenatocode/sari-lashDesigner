@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsappLink } from '../config'
-import { InstagramIcon, WhatsAppIcon, ClockIcon } from './art/Ornaments'
+import { InstagramIcon, WhatsAppIcon, ClockIcon, BowIcon } from './art/Ornaments'
 import '../styles/footer.css'
 
 export function Footer() {
@@ -8,12 +8,7 @@ export function Footer() {
     <footer className="footer">
       <div className="container footer__grid">
         <div className="footer__brand">
-          <div className="footer__logo">
-            <span className="brand__mark">
-              <img src="/logo-sd.png" alt="" width="44" height="37" />
-            </span>
-            <span className="footer__name">Sari Duarte</span>
-          </div>
+          <img className="footer__logo-img" src="/images/logo-sari-duarte-lash.png" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="1000" height="667" loading="lazy" />
           <p>Extensão de cílios com durabilidade, conforto e elegância.</p>
           <div className="footer__social">
             <a href={whatsappLink('Olá, Sari!')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
@@ -56,6 +51,10 @@ export function Footer() {
               <span>
                 Atendimento: <b>somente com marcação de horário</b>
               </span>
+            </li>
+            <li>
+              <BowIcon className="footer__bow" tone="rose" uid="ft" />
+              <span>Horários personalizados mediante consulta de disponibilidade.</span>
             </li>
           </ul>
         </div>

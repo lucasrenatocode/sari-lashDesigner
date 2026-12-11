@@ -7,17 +7,19 @@
 }
 .xp__spark {
   position: absolute;
-  color: var(--gold);
-  opacity: 0.55;
+  opacity: 0.9;
   z-index: -1;
+  filter: drop-shadow(0 6px 10px rgba(11, 11, 13, 0.25));
 }
 .xp__spark--a {
-  width: 54px;
+  width: 86px;
+  rotate: 14deg;
   top: 12%;
   right: 8%;
 }
 .xp__spark--b {
-  width: 30px;
+  width: 56px;
+  rotate: -16deg;
   bottom: 10%;
   left: 6%;
 }
@@ -241,4 +243,8 @@
   .xp__index svg { width: 18px; height: 18px; }
   .xp__index--tl { top: 18px; left: 18px; }
   .xp__index--br { right: 18px; bottom: 18px; }
+}
+
+@media (max-width: 720px) {
+  .xp__spark--a { width: 56px; top: 3%; right: 5%; }
 }

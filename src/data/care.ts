@@ -19,6 +19,6 @@ export const CARE_STEPS: CareStep[] = [
   {
     n: '03',
     title: 'Brazilian Glow',
-    text: 'Esta técnica de efeito natural e elegante não possui manutenção.',
+    text: 'Esta técnica de efeito natural e elegante tem manutenção no valor de R$ 50,00.',
   },
 ]

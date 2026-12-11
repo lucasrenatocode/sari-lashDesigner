@@ -136,3 +136,10 @@
     display: none;
   }
 }
+
+.hero__logo {
+  display: block;
+  width: clamp(150px, 17vw, 230px);
+  height: auto;
+  margin: 0 0 6px -14px;
+}

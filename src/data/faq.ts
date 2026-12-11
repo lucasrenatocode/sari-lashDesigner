@@ -19,7 +19,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'Com que frequência preciso fazer manutenção?',
-    a: 'Brown Diamond, Black Diamond e Volume Velvet têm manutenção em até 15 dias, no valor de R$ 75,00. A técnica Brazilian Glow não possui manutenção.',
+    a: 'Brown Diamond, Black Diamond e Volume Velvet têm manutenção em até 15 dias, no valor de R$ 75,00. A manutenção da técnica Brazilian Glow custa R$ 50,00.',
   },
   {
     q: 'Por que preciso preencher a ficha de anamnese?',
@@ -28,6 +28,10 @@ export const FAQ: FaqItem[] = [
   {
     q: 'Como agendo meu horário?',
     a: 'Preencha a ficha de anamnese no final da página. Ao concluir, o WhatsApp da Sari abre com as suas respostas prontas: é só enviar e combinar o horário. O atendimento é somente com horário marcado.',
+  },
+  {
+    q: 'Existem horários personalizados?',
+    a: 'Horários personalizados mediante consulta de disponibilidade. Chame a Sari no WhatsApp para combinar.',
   },
   {
     q: 'Quem vê as informações da minha ficha?',

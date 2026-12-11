@@ -78,7 +78,7 @@ export function Hero() {
 
         const tl = gsap.timeline({ delay: 0.15 })
         tl.fromTo(svg, { opacity: 0, scale: 1.05 }, { opacity: 1, scale: 1, duration: 1.8, ease: 'power2.out' }, 0)
-        tl.from(q('.hero__eyebrow'), { y: 18, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.35)
+        tl.from(q('.hero__logo'), { y: 18, opacity: 0, duration: 0.8, ease: 'power3.out' }, 0.35)
         tl.from(q('.hero__line > span'), { yPercent: 115, duration: 1.1, stagger: 0.13, ease: 'power4.out' }, 0.45)
         tl.from(q('.hero__lead, .hero__cta, .hero__facts'), { y: 22, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' }, 2.5)
 
@@ -164,7 +164,7 @@ export function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__copy">
-          <p className="eyebrow hero__eyebrow">Sari Duarte · Extensão de cílios</p>
+          <img className="hero__logo" src="/images/logo-sari-duarte-lash.png" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="1000" height="667" />
           <h1 className="display" id="hero-title">
             <span className="hero__line">
               <span>Realce a sua</span>

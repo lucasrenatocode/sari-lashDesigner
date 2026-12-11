@@ -25,7 +25,7 @@ export const TECHNIQUES: Technique[] = [
     accent: 'Glow',
     description: 'Volume brasileiro de efeito natural e elegante.',
     application: 75,
-    maintenance: null,
+    maintenance: 50,
     image: '/images/brazilian-glow.jpg',
     imageAlt: 'Olhos com a técnica Brazilian Glow, efeito natural',
     imagePosition: '50% 38%',

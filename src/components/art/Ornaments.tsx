@@ -117,3 +117,45 @@ export const CornerFlourish = (p: P) => (
     <circle cx="22" cy="22" r="2" fill="currentColor" stroke="none" />
   </svg>
 )
+
+/**
+ * Laço de cetim (referência: laço preto de fita). Duas alças, nó central e duas pontas,
+ * com brilho suave de cetim. `tone` troca a cor; `uid` evita ids repetidos no mesmo SVG-doc.
+ */
+const BOW_TONES = {
+  ink: { a: '#3a3a3e', b: '#0b0b0d', edge: '#c9a45c', sheen: '#8d8f98' },
+  rose: { a: '#c4596f', b: '#7a1f38', edge: '#e8c9cf', sheen: '#f0b8c4' },
+} as const
+
+export const BowIcon = ({ tone = 'ink', uid = 'bow', ...p }: P & { tone?: keyof typeof BOW_TONES; uid?: string }) => {
+  const c = BOW_TONES[tone]
+  const g = `${uid}-g`
+  const s = `${uid}-s`
+  return (
+    <svg viewBox="0 0 160 110" aria-hidden="true" {...p}>
+      <defs>
+        <linearGradient id={g} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={c.a} />
+          <stop offset="1" stopColor={c.b} />
+        </linearGradient>
+        <linearGradient id={s} x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor={c.sheen} stopOpacity="0" />
+          <stop offset="0.5" stopColor={c.sheen} stopOpacity="0.55" />
+          <stop offset="1" stopColor={c.sheen} stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {/* pontas */}
+      <path d="M70 58 L44 104 L62 98 L72 106 L82 66 Z" fill={`url(#${g})`} stroke={c.edge} strokeWidth="0.8" strokeOpacity="0.6" />
+      <path d="M90 58 L116 104 L98 98 L88 106 L78 66 Z" fill={`url(#${g})`} stroke={c.edge} strokeWidth="0.8" strokeOpacity="0.6" />
+      {/* alças */}
+      <path d="M72 54 C52 20 14 6 6 24 C-2 44 20 76 72 62 Z" fill={`url(#${g})`} stroke={c.edge} strokeWidth="0.8" strokeOpacity="0.6" />
+      <path d="M88 54 C108 20 146 6 154 24 C162 44 140 76 88 62 Z" fill={`url(#${g})`} stroke={c.edge} strokeWidth="0.8" strokeOpacity="0.6" />
+      {/* brilho do cetim */}
+      <path d="M64 52 C46 30 22 20 16 28 C28 34 48 44 64 58 Z" fill={`url(#${s})`} />
+      <path d="M96 52 C114 30 138 20 144 28 C132 34 112 44 96 58 Z" fill={`url(#${s})`} />
+      {/* nó */}
+      <rect x="68" y="46" width="24" height="22" rx="8" fill={`url(#${g})`} stroke={c.edge} strokeWidth="0.9" strokeOpacity="0.7" />
+      <path d="M74 50 C78 56 78 58 74 64 M86 50 C82 56 82 58 86 64" stroke={c.sheen} strokeOpacity="0.35" strokeWidth="1" fill="none" />
+    </svg>
+  )
+}

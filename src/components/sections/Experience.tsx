@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import { gsap } from '../../lib/gsap'
 import { prefersReducedMotion } from '../../hooks/useReducedMotion'
-import { ClockIcon, EyeIcon, FlowerIcon, HeartIcon, KeyIcon, SparkIcon } from '../art/Ornaments'
+import { ClockIcon, EyeIcon, FlowerIcon, HeartIcon, KeyIcon, BowIcon } from '../art/Ornaments'
 import '../../styles/experience.css'
 
 /** Textos curtos, sem qualificações ou promessas além do que consta na tabela e no fluxo do site. */
@@ -14,7 +14,7 @@ const CARDS = [
   {
     id: 'design',
     title: 'Design para cada olhar',
-    text: 'Quatro técnicas, do efeito natural ao preenchimento mais marcado.',
+    text: 'Visagismo e design personalizado para cada olhar.',
   },
   {
     id: 'profissionalismo',
@@ -24,7 +24,7 @@ const CARDS = [
   {
     id: 'cuidado',
     title: 'Cuidado',
-    text: 'Suas informações de saúde são tratadas com sigilo e acesso restrito.',
+    text: 'Suas informações de saúde são tratadas com sigilo e enviadas só para a Sari.',
   },
   {
     id: 'qualidade',
@@ -84,8 +84,8 @@ export function Experience() {
 
   return (
     <section ref={root} className="section section--ivory xp" id="experiencia" aria-labelledby="xp-title">
-      <SparkIcon className="xp__spark xp__spark--a" aria-hidden="true" />
-      <SparkIcon className="xp__spark xp__spark--b" aria-hidden="true" />
+      <BowIcon className="xp__spark xp__spark--a" uid="xp-a" />
+      <BowIcon className="xp__spark xp__spark--b" tone="rose" uid="xp-b" />
       <div className="container">
         <div className="xp__head">
           <p className="eyebrow">A experiência</p>

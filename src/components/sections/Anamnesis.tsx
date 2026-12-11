@@ -17,7 +17,7 @@ import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { FichaDoor } from '../art/FichaDoor'
 import { Rabbit } from '../art/Rabbit'
 import { checkWatch, getParts, initRabbit, createRunCycle, settle } from '../art/rabbit-motion'
-import { ArrowIcon, WhatsAppIcon } from '../art/Ornaments'
+import { ArrowIcon, WhatsAppIcon, BowIcon } from '../art/Ornaments'
 import '../../styles/anamnesis.css'
 
 const STEPS = [
@@ -124,7 +124,7 @@ export function Anamnesis() {
   const stage = useRef<HTMLDivElement>(null)
   const doorSvg = useRef<SVGSVGElement>(null)
   const rabbitBox = useRef<HTMLDivElement>(null)
-  const firstRender = useRef(true)
+  const lastView = useRef('0-idle') // etapa/estado já tratados (imune ao StrictMode do dev)
   const wave = useRef<gsap.core.Timeline | null>(null)
 
   // técnica escolhida no catálogo → pré-seleciona
@@ -178,16 +178,16 @@ export function Anamnesis() {
     setWaMessage(buildAnamnesisMessage(form))
     setForm(EMPTY_FORM)
     setStatus('done')
+    // abre o WhatsApp na hora; se o navegador bloquear a nova aba, segue na mesma
     const win = window.open(link, '_blank', 'noopener,noreferrer')
     if (!win) window.location.href = link
   }
 
   // foco no título da etapa ao trocar de etapa
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false
-      return
-    }
+    const key = `${step}-${status}`
+    if (lastView.current === key) return
+    lastView.current = key
     heading.current?.focus({ preventScroll: true })
     const top = root.current?.querySelector('.anm__card')?.getBoundingClientRect().top ?? 0
     if (top < 80 || top > window.innerHeight * 0.6) {
@@ -322,15 +322,14 @@ export function Anamnesis() {
           {status === 'done' ? (
             <div className="anm__done" role="status">
               <span className="anm__seal" aria-hidden="true">
-                ✓
+                <BowIcon uid="anm-seal" />
               </span>
               <h3 ref={heading} tabIndex={-1}>
                 Ficha pronta. A porta está aberta.
               </h3>
-              <p>Falta só um passo: enviar a ficha para a Sari pelo WhatsApp.</p>
+              <p>Abrimos o WhatsApp com a sua ficha pronta. Se não abriu, use o botão abaixo.</p>
               <p className="anm__done-note">
-                Ao tocar no botão, o WhatsApp abre com as suas respostas já escritas. Revise e aperte enviar. Elas só chegam à Sari
-                depois que você enviar a mensagem.
+                As suas respostas já estão escritas na mensagem. Revise e aperte enviar: elas só chegam à Sari depois que você enviar.
               </p>
               <a className="btn" href={whatsappLink(waMessage)} target="_blank" rel="noopener noreferrer">
                 <WhatsAppIcon />

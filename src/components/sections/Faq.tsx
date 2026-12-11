@@ -114,8 +114,8 @@ export function Faq() {
               <li>Atendimento somente com horário marcado.</li>
               <li>Antes de confirmar o agendamento, é necessário preencher a ficha de anamnese.</li>
               <li>
-                Manutenção em até 15 dias: R$ 75,00 (Brown Diamond, Black Diamond e Volume Velvet). A técnica Brazilian Glow
-                não possui manutenção.
+                Manutenção em até 15 dias: R$ 75,00 (Brown Diamond, Black Diamond e Volume Velvet). Brazilian Glow: manutenção
+                de R$ 50,00.
               </li>
             </ul>
           </aside>

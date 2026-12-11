@@ -374,13 +374,14 @@
 .anm__seal {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 20px;
-  border-radius: 50%;
-  background: var(--forest);
-  color: var(--gold-soft);
-  font-size: 28px;
+  width: 96px;
+  height: 80px;
+  margin: 0 auto 16px;
+}
+.anm__seal svg {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 6px 10px rgba(11, 11, 13, 0.3));
 }
 .anm__done h3 {
   font-size: clamp(1.8rem, 3vw, 2.4rem);
