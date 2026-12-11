@@ -1,0 +1,363 @@
+:root {
+  /* Paleta — verde profundo, creme/marfim, azul acinzentado, marrom, dourado envelhecido */
+  --ink: #07130e;
+  --forest: #0d2018;
+  --moss: #153326;
+  --moss-2: #1f4a37;
+  --sage: #6f8b94;
+  --sage-soft: #c8d4cf;
+  --cream: #f3ead8;
+  --ivory: #faf5e8;
+  --brown: #2a1c14;
+  --brown-2: #4a3425;
+  --gold: #c9a45c;
+  --gold-soft: #e3c98d;
+  --gold-deep: #8a6a2e;
+  --rose: #b5475a;
+  --rose-deep: #7a2336;
+  --teal: #2f7068;
+
+  --text-dark: #1d2a24;
+  --text-mid: #4b5750;
+  --text-light: #e9e2cf;
+  --text-light-dim: #b9b7a5;
+
+  --serif: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --maxw: 1200px;
+  --gutter: clamp(20px, 5vw, 60px);
+  --header-h: 76px;
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-dark);
+  background: var(--forest);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 200;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--maxw) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- Seções ---------- */
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.section--light {
+  background: var(--cream);
+  color: var(--text-dark);
+}
+.section--ivory {
+  background: var(--ivory);
+  color: var(--text-dark);
+}
+.section--sage {
+  background: var(--sage-soft);
+  color: var(--text-dark);
+}
+.section--dark {
+  background: var(--forest);
+  color: var(--text-light);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 1px;
+  background: currentColor;
+}
+.section--dark .eyebrow {
+  color: var(--gold);
+}
+
+.display {
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+}
+.display em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-deep);
+}
+.section--dark .display em,
+.hero .display em {
+  color: var(--gold-soft);
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--ink);
+  --btn-bd: transparent;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  border: 1px solid var(--btn-bd);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px -10px rgba(201, 164, 92, 0.65);
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--text-light);
+  --btn-bd: rgba(233, 226, 207, 0.4);
+}
+.btn--ghost:hover {
+  --btn-bd: var(--gold);
+  box-shadow: none;
+  background: rgba(201, 164, 92, 0.1);
+}
+.btn--dark {
+  --btn-bg: var(--forest);
+  --btn-fg: var(--ivory);
+}
+.btn--dark:hover {
+  box-shadow: 0 10px 28px -12px rgba(7, 19, 14, 0.8);
+}
+.btn--outline-dark {
+  --btn-bg: transparent;
+  --btn-fg: var(--text-dark);
+  --btn-bd: rgba(29, 42, 36, 0.4);
+}
+.btn--outline-dark:hover {
+  --btn-bd: var(--gold-deep);
+  box-shadow: none;
+}
+.btn[disabled] {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Elementos de cena (SVG) ---------- */
+.sway {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(2.6deg);
+  }
+}
+.swing {
+  transform-box: view-box;
+  animation: swing 6s ease-in-out infinite alternate;
+}
+@keyframes swing {
+  from {
+    transform: rotate(-3.5deg);
+  }
+  to {
+    transform: rotate(3.5deg);
+  }
+}
+.firefly {
+  animation: drift 7s ease-in-out infinite alternate;
+}
+.firefly circle:first-child {
+  animation: twinkle 3.4s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(22px, -30px);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.8;
+  }
+}
+.pw--ticking .pw-minute {
+  animation: spin 60s linear infinite;
+}
+.pw--ticking .pw-hour {
+  animation: spin 720s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .swing,
+  .firefly,
+  .firefly circle:first-child,
+  .pw--ticking .pw-minute,
+  .pw--ticking .pw-hour {
+    animation: none !important;
+  }
+}
+
+/* ---------- Revelação ao rolar ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+}
+.no-js .reveal,
+.reduced .reveal {
+  opacity: 1;
+  transform: none;
+}

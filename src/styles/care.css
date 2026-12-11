@@ -1,0 +1,228 @@
+.care {
+  padding: clamp(84px, 11vw, 150px) 0 clamp(110px, 12vw, 170px);
+  background: radial-gradient(120% 80% at 50% 0%, #11301f 0%, #0b2016 45%, #07130e 100%);
+}
+.care__scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.care__glow {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: min(900px, 90vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(227, 201, 141, 0.13), transparent 62%);
+}
+.care__tree {
+  position: absolute;
+  bottom: 0;
+  left: -90px;
+  height: 100%;
+  width: auto;
+  max-width: 44%;
+  opacity: 0.95;
+}
+.care__tree--r {
+  left: auto;
+  right: -90px;
+  transform: scaleX(-1);
+}
+.care__bigwatch {
+  position: absolute;
+  right: 4%;
+  top: 2%;
+  width: clamp(180px, 20vw, 300px);
+  opacity: 0.2;
+  will-change: transform;
+}
+.care__bigwatch svg {
+  width: 100%;
+  height: auto;
+}
+.care__hang {
+  position: absolute;
+  top: -10px;
+  transform-origin: 50% 0;
+  animation: hang 7s ease-in-out infinite alternate;
+}
+.care__hang--a {
+  left: 22%;
+  top: -34px;
+}
+.care__hang--b {
+  left: 31%;
+  top: -52px;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+@keyframes hang {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.care__fly {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff3cf;
+  box-shadow: 0 0 12px 3px rgba(241, 220, 160, 0.55);
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .care__hang,
+  .care__fly {
+    animation: none;
+  }
+}
+
+.care__inner {
+  position: relative;
+}
+.care__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 40px;
+}
+.care__head .display {
+  color: var(--ivory);
+}
+.care__intro {
+  max-width: 360px;
+  justify-self: end;
+  font-size: 1.08rem;
+  color: var(--text-light);
+  opacity: 0.86;
+  padding-bottom: 10px;
+}
+
+.care__steps {
+  position: relative;
+  list-style: none;
+  margin: clamp(56px, 8vw, 96px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px;
+}
+.care__line {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(233, 226, 207, 0.2);
+}
+.care__line-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform-origin: left center;
+}
+.care__step {
+  position: relative;
+  padding-top: 34px;
+}
+.care__dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 6px rgba(201, 164, 92, 0.18);
+}
+.care__n {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.care__step h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  color: var(--ivory);
+}
+.care__step p {
+  margin-top: 12px;
+  max-width: 330px;
+  color: var(--text-light);
+  opacity: 0.82;
+}
+
+.care__foot {
+  margin-top: clamp(56px, 7vw, 84px);
+  padding-top: 28px;
+  max-width: 760px;
+  border-top: 1px solid rgba(233, 226, 207, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+.care__foot p {
+  flex: 1 1 320px;
+  color: var(--text-light);
+  opacity: 0.86;
+}
+
+.care__rabbit {
+  right: 2%;
+  bottom: 0;
+  width: clamp(110px, 12vw, 170px);
+  z-index: 1;
+}
+
+@media (max-width: 979px) {
+  .care__head {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .care__intro {
+    justify-self: start;
+    padding-bottom: 0;
+  }
+  .care__steps {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-left: 28px;
+  }
+  .care__line {
+    top: 0;
+    bottom: 0;
+    left: 6px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+  .care__line-fill {
+    transform-origin: top center;
+  }
+  .care__step {
+    padding-top: 0;
+  }
+  .care__dot {
+    top: 4px;
+    left: -28px;
+  }
+  .care__tree {
+    opacity: 0.6;
+    max-width: 60%;
+  }
+  .care__rabbit {
+    width: 96px;
+    right: 0;
+  }
+  .care__hang--a,
+  .care__hang--b {
+    display: none;
+  }
+}

@@ -1,0 +1,244 @@
+.xp {
+  padding: clamp(84px, 10vw, 140px) 0;
+  background:
+    radial-gradient(70% 60% at 85% 0%, rgba(201, 164, 92, 0.12), transparent 60%),
+    radial-gradient(60% 50% at 0% 100%, rgba(111, 139, 148, 0.14), transparent 60%),
+    var(--ivory);
+}
+.xp__spark {
+  position: absolute;
+  color: var(--gold);
+  opacity: 0.55;
+  z-index: -1;
+}
+.xp__spark--a {
+  width: 54px;
+  top: 12%;
+  right: 8%;
+}
+.xp__spark--b {
+  width: 30px;
+  bottom: 10%;
+  left: 6%;
+}
+.xp__head {
+  max-width: 800px;
+  margin-bottom: clamp(44px, 6vw, 72px);
+}
+.xp__head .eyebrow {
+  margin-bottom: 18px;
+}
+
+.xp__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: clamp(16px, 2vw, 26px);
+}
+.xp__card {
+  position: relative;
+  transition:
+    translate 0.6s var(--ease),
+    rotate 0.6s var(--ease);
+}
+.xp__card:hover {
+  translate: 0 -6px;
+  rotate: -0.6deg;
+}
+.xp__card--personalizado {
+  grid-row: span 2;
+  rotate: -1.4deg;
+}
+.xp__card--personalizado:hover {
+  translate: 0 -6px;
+  rotate: 0deg;
+}
+.xp__face {
+  position: relative;
+  height: 100%;
+  min-height: 250px;
+  padding: 34px 30px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.xp__face h3 {
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  line-height: 1.08;
+}
+.xp__face p {
+  margin-top: 10px;
+  font-size: 0.98rem;
+  max-width: 300px;
+}
+.xp__art {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  width: 74px;
+  height: auto;
+  stroke-width: 1.2;
+}
+.xp__art--wide {
+  width: 110px;
+}
+
+/* 1 — carta de baralho */
+.xp__card--personalizado .xp__face {
+  min-height: 560px;
+  background: var(--ivory);
+  border: 2px solid var(--gold);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 0 0 8px var(--ivory),
+    inset 0 0 0 9px rgba(138, 106, 46, 0.5),
+    0 30px 50px -30px rgba(42, 28, 20, 0.5);
+  color: var(--text-dark);
+}
+.xp__card--personalizado .xp__art--big {
+  left: 50%;
+  top: 50px;
+  width: 190px;
+  transform: translateX(-50%);
+  color: var(--rose);
+  stroke-width: 1;
+}
+.xp__card--personalizado h3 {
+  text-align: center;
+  margin-inline: auto;
+}
+.xp__card--personalizado p {
+  text-align: center;
+  margin-inline: auto;
+}
+.xp__index {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--rose);
+}
+.xp__index svg {
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+}
+.xp__index--tl {
+  top: 26px;
+  left: 28px;
+}
+.xp__index--br {
+  right: 28px;
+  bottom: 26px;
+  transform: rotate(180deg);
+}
+
+/* 2 — janela em arco */
+.xp__card--design .xp__face {
+  background: var(--forest);
+  color: var(--ivory);
+  border-radius: 140px 140px 18px 18px;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 7px var(--forest), inset 0 0 0 8px rgba(201, 164, 92, 0.5);
+  padding-top: 70px;
+}
+.xp__card--design .xp__art {
+  left: 50%;
+  top: 40px;
+  width: 92px;
+  transform: translateX(-50%);
+  color: var(--gold-soft);
+}
+.xp__card--design h3 {
+  text-align: center;
+  margin-top: 40px;
+}
+.xp__card--design p {
+  text-align: center;
+  margin-inline: auto;
+  opacity: 0.82;
+}
+
+/* 3 — relógio */
+.xp__card--profissionalismo .xp__face {
+  background: var(--cream);
+  color: var(--text-dark);
+  border-radius: 18px;
+  border: 1px solid rgba(138, 106, 46, 0.5);
+  box-shadow: inset 0 0 0 6px var(--cream), inset 0 0 0 7px rgba(138, 106, 46, 0.4);
+}
+.xp__card--profissionalismo .xp__art {
+  color: var(--gold-deep);
+}
+
+/* 4 — flor, azul acinzentado */
+.xp__card--cuidado .xp__face {
+  background: #3b5a62;
+  color: var(--ivory);
+  border-radius: 18px 18px 140px 18px;
+}
+.xp__card--cuidado .xp__art {
+  color: var(--gold-soft);
+}
+.xp__card--cuidado p {
+  opacity: 0.88;
+}
+
+/* 5 — chave, ponto de cor contrastante */
+.xp__card--qualidade .xp__face {
+  background: linear-gradient(155deg, #7a2336, #4a1220);
+  color: var(--ivory);
+  border-radius: 18px;
+  border: 1px solid rgba(217, 188, 126, 0.7);
+  box-shadow: inset 0 0 0 6px #5c1a2a, inset 0 0 0 7px rgba(217, 188, 126, 0.45);
+}
+.xp__card--qualidade .xp__art {
+  color: var(--gold-soft);
+}
+.xp__card--qualidade p {
+  opacity: 0.9;
+}
+
+@media (max-width: 979px) {
+  .xp__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .xp__card--personalizado {
+    grid-row: auto;
+    grid-column: span 2;
+    rotate: 0deg;
+  }
+  .xp__card--personalizado .xp__face {
+    min-height: 380px;
+  }
+  .xp__card--personalizado .xp__art--big {
+    width: 130px;
+  }
+}
+@media (max-width: 620px) {
+  .xp__grid {
+    grid-template-columns: 1fr;
+  }
+  .xp__card--personalizado {
+    grid-column: auto;
+  }
+  .xp__face {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 720px) {
+  .xp__card--personalizado .xp__face { padding-inline: 44px; padding-bottom: 56px; }
+  .xp__index { font-size: 1.35rem; }
+  .xp__index svg { width: 18px; height: 18px; }
+  .xp__index--tl { top: 18px; left: 18px; }
+  .xp__index--br { right: 18px; bottom: 18px; }
+}

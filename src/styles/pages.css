@@ -1,0 +1,42 @@
+.doc {
+  min-height: 100vh;
+  background: var(--ivory);
+  padding: calc(var(--header-h) + 56px) 0 96px;
+}
+.doc__inner {
+  max-width: 760px;
+}
+.doc h1 {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin: 18px 0 6px;
+}
+.doc h2 {
+  font-size: 1.6rem;
+  margin: 38px 0 10px;
+}
+.doc p,
+.doc li {
+  color: var(--text-mid);
+}
+.doc ul {
+  padding-left: 22px;
+}
+.doc li {
+  margin: 6px 0;
+}
+.doc__meta {
+  font-size: 0.85rem;
+}
+.doc__draft {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(201, 164, 92, 0.16);
+  font-size: 0.9rem;
+}
+.doc__back {
+  color: var(--gold-deep);
+  font-weight: 600;
+  text-decoration: none;
+}
+
