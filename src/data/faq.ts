@@ -19,7 +19,7 @@ export const FAQ: FaqItem[] = [
   },
   {
     q: 'Com que frequência preciso fazer manutenção?',
-    a: 'Brown Diamond, Black Diamond e Volume Velvet têm manutenção em até 15 dias, no valor de R$ 75,00. A manutenção da técnica Brazilian Glow custa R$ 50,00.',
+    a: 'Brown Diamond, Black Diamond e Volume Velvet têm manutenção em até 21 dias, no valor de R$ 75,00. A manutenção da técnica Brazilian Glow custa R$ 50,00.',
   },
   {
     q: 'Por que preciso preencher a ficha de anamnese?',

@@ -123,10 +123,10 @@ export function Faq() {
             <h3 id="notice-title">Avisos importantes</h3>
             <p className="faq__notice-sub">Para garantir um bom atendimento e organização, pedimos que leiam com atenção:</p>
             <ul>
-              <li>Atendimento somente com horário marcado.</li>
+              <li>Atendimento somente com horário marcado. (Verificar disponibilidade)</li>
               <li>Antes de confirmar o agendamento, é necessário preencher a ficha de anamnese.</li>
               <li>
-                Manutenção em até 15 dias: R$ 75,00 (Brown Diamond, Black Diamond e Volume Velvet). Brazilian Glow: manutenção
+                Manutenção em até 21 dias: R$ 75,00 (Brown Diamond, Black Diamond e Volume Velvet). Brazilian Glow: manutenção
                 de R$ 50,00.
               </li>
             </ul>

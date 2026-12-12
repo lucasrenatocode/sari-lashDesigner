@@ -13,8 +13,8 @@ export const CARE_STEPS: CareStep[] = [
   },
   {
     n: '02',
-    title: 'Em até 15 dias',
-    text: 'Brown Diamond, Black Diamond e Volume Velvet contam com manutenção em até 15 dias, no valor de R$ 75,00.',
+    title: 'Em até 21 dias',
+    text: 'Brown Diamond, Black Diamond e Volume Velvet contam com manutenção em até 21 dias, no valor de R$ 75,00.',
   },
   {
     n: '03',
