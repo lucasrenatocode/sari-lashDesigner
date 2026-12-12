@@ -17,6 +17,7 @@ import { prefersReducedMotion } from '../../hooks/useReducedMotion'
 import { FichaDoor } from '../art/FichaDoor'
 import { Rabbit } from '../art/Rabbit'
 import { checkWatch, getParts, initRabbit, createRunCycle, settle } from '../art/rabbit-motion'
+import { BowScatter, RoseVine } from '../art/Studio'
 import { ArrowIcon, WhatsAppIcon, BowIcon } from '../art/Ornaments'
 import '../../styles/anamnesis.css'
 
@@ -178,9 +179,9 @@ export function Anamnesis() {
     setWaMessage(buildAnamnesisMessage(form))
     setForm(EMPTY_FORM)
     setStatus('done')
-    // abre o WhatsApp na hora; se o navegador bloquear a nova aba, segue na mesma
-    const win = window.open(link, '_blank', 'noopener,noreferrer')
-    if (!win) window.location.href = link
+    // abre o WhatsApp em nova aba; o site continua nesta aba. Se o navegador bloquear, o botão da tela final faz o mesmo.
+    const win = window.open(link, '_blank')
+    if (win) win.opener = null
   }
 
   // foco no título da etapa ao trocar de etapa
@@ -296,6 +297,18 @@ export function Anamnesis() {
 
   return (
     <section ref={root} className="section section--dark anm" id="ficha" aria-labelledby="anm-title">
+      <BowScatter
+        prefix="ab"
+        dark
+        items={[
+          { l: '3%', t: '5%', w: 52, rot: -16 },
+          { r: '4%', t: '4%', w: 60, rot: 18 },
+          { l: '44%', t: '2%', w: 38, rot: 8, tone: 'rose' },
+          { r: '2%', b: '8%', w: 54, rot: -24 },
+          { l: '34%', b: '3%', w: 40, rot: 20 },
+        ]}
+      />
+      <RoseVine className="deco deco-rose deco-rose--a" uid="av" />
       <div className="anm__bg" aria-hidden="true" />
       <div className="container anm__grid">
         <div className="anm__left">
