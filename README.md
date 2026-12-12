@@ -24,4 +24,4 @@ As respostas são dados de saúde (sensíveis) e ficam na conversa de WhatsApp d
 ## Conteúdo editável
 - Técnicas e preços: `src/data/techniques.ts`
 - FAQ: `src/data/faq.ts` · Cuidados: `src/data/care.ts`
-- WhatsApp / Instagram: `src/config.ts` (confirmar o @ do Instagram)
+- WhatsApp, Instagram e endereço: `src/config.ts`
