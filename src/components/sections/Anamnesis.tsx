@@ -8,6 +8,7 @@ import {
   EMPTY_FORM,
   STEP_VALIDATORS,
   maskPhone,
+  maskCpf,
   type AnamnesisForm,
   type Errors,
   type YesNo,
@@ -23,12 +24,13 @@ import '../../styles/anamnesis.css'
 
 const STEPS = [
   { key: 'voce', title: 'Você', hint: 'Seus dados e a técnica que deseja' },
-  { key: 'historico', title: 'Histórico', hint: 'Alergias, sensibilidade e cuidados' },
+  { key: 'saude', title: 'Saúde', hint: 'Tratamentos, alergias e condições' },
+  { key: 'rotina', title: 'Rotina', hint: 'Hábitos e cuidados do dia a dia' },
   { key: 'confirmacao', title: 'Confirmação', hint: 'Última porta antes de entrar' },
 ] as const
 
 /** Posição final da folha da porta em cada etapa (1 = fechada, ~0.12 = escancarada). */
-const DOOR_BY_STEP = [0.8, 0.62, 0.44]
+const DOOR_BY_STEP = [0.8, 0.66, 0.52, 0.38]
 
 /* ---------------- campos reutilizáveis ---------------- */
 function Field({
@@ -295,6 +297,55 @@ export function Anamnesis() {
   const err = errors
   const s = STEPS[step]
 
+  type DetailCfg = { key: keyof AnamnesisForm; label: string; optional?: boolean }
+  const yn = (name: keyof AnamnesisForm, legend: string, d?: DetailCfg) => (
+    <YesNoField
+      key={name}
+      name={name}
+      legend={legend}
+      value={form[name] as YesNo}
+      onChange={(v) => set(name, v as never)}
+      error={err[name]}
+      detail={
+        d && (
+          <Field id={`f-${d.key}`} label={d.label} optional={d.optional} error={err[d.key]}>
+            <textarea
+              id={`f-${d.key}`}
+              rows={2}
+              maxLength={300}
+              value={form[d.key] as string}
+              onChange={text(d.key)}
+              aria-invalid={!!err[d.key]}
+              aria-describedby={err[d.key] ? `f-${d.key}-err` : undefined}
+            />
+          </Field>
+        )
+      }
+    />
+  )
+
+  const check = (name: 'consentTruth' | 'consentCare' | 'consentData' | 'consentPhoto', label: ReactNode) => (
+    <div className={`check ${err[name] ? 'has-error' : ''}`} key={name}>
+      <label>
+        <input
+          id={`f-${name}`}
+          type="checkbox"
+          checked={form[name]}
+          onChange={(e) => set(name, e.target.checked as never)}
+          aria-invalid={!!err[name]}
+          aria-describedby={err[name] ? `f-${name}-err` : undefined}
+        />
+        <span className="check__box" aria-hidden="true" />
+        <span>{label}</span>
+      </label>
+      {err[name] && (
+        <p className="field__error" id={`f-${name}-err`} role="alert">
+          {err[name]}
+        </p>
+      )}
+    </div>
+  )
+
   return (
     <section ref={root} className="section section--dark anm" id="ficha" aria-labelledby="anm-title">
       <BowScatter
@@ -366,8 +417,9 @@ export function Anamnesis() {
               <div className="anm__step-head">
                 <h3 ref={heading} tabIndex={-1}>
                   {step === 0 && 'Quem é você?'}
-                  {step === 1 && 'Seu histórico e condições'}
-                  {step === 2 && 'Confirmações'}
+                  {step === 1 && 'Sua saúde'}
+                  {step === 2 && 'Sua rotina'}
+                  {step === 3 && 'Confirmações'}
                 </h3>
                 <p>{s.hint}</p>
               </div>
@@ -449,151 +501,119 @@ export function Anamnesis() {
                       aria-invalid={!!err.preferredSchedule}
                     />
                   </Field>
+                  <Field id="f-email" label="E-mail" optional error={err.email}>
+                    <input
+                      id="f-email"
+                      type="email"
+                      autoComplete="email"
+                      value={form.email}
+                      onChange={text('email')}
+                      maxLength={120}
+                      aria-invalid={!!err.email}
+                    />
+                  </Field>
+                  <Field id="f-address" label="Endereço" optional error={err.address}>
+                    <input id="f-address" type="text" autoComplete="street-address" value={form.address} onChange={text('address')} maxLength={160} />
+                  </Field>
+                  <div className="anm__row">
+                    <Field id="f-rg" label="RG" optional error={err.rg}>
+                      <input id="f-rg" type="text" autoComplete="off" value={form.rg} onChange={text('rg')} maxLength={20} aria-invalid={!!err.rg} />
+                    </Field>
+                    <Field id="f-cpf" label="CPF" optional error={err.cpf}>
+                      <input
+                        id="f-cpf"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={form.cpf}
+                        onChange={(e) => set('cpf', maskCpf(e.target.value))}
+                        aria-invalid={!!err.cpf}
+                        placeholder="000.000.000-00"
+                      />
+                    </Field>
+                  </div>
+                  <Field id="f-howFound" label="Como nos conheceu?" optional error={err.howFound} hint="Ex.: Instagram, indicação de uma amiga…">
+                    <input id="f-howFound" type="text" value={form.howFound} onChange={text('howFound')} maxLength={80} />
+                  </Field>
                 </div>
               )}
 
-              {/* ----------- ETAPA 2 ----------- */}
+              {/* ----------- ETAPA 2: SAÚDE ----------- */}
               {step === 1 && (
                 <div className="anm__fields">
+                  {yn('medicalTreatment', 'Está em tratamento médico?', { key: 'medicalTreatmentDetails', label: 'Qual tratamento?' })}
+                  {yn('recentEyeProcedure', 'Fez algum procedimento recente nos olhos?', { key: 'recentEyeProcedureDetails', label: 'Qual procedimento e quando?' })}
+                  {yn('hasAllergy', 'Possui alergia a esmaltes, cosméticos, cianoacrilato ou outra?', { key: 'allergyDetails', label: 'Quais alergias você tem?' })}
+                  {yn('eyeCondition', 'Possui glaucoma, blefarite ou algum outro problema ocular?', { key: 'eyeConditionDetails', label: 'Qual problema ocular?' })}
+                  {yn('eyeSensitivity', 'Possui sensibilidade na região dos olhos?', { key: 'eyeSensitivityDetails', label: 'Se quiser, conte mais', optional: true })}
+                  {yn('allergicReaction', 'Já teve reação alérgica em procedimentos estéticos?', { key: 'allergicReactionDetails', label: 'Se quiser, conte mais', optional: true })}
+                  {yn('cancer', 'Tem ou já teve algum tipo de câncer?')}
+                  {yn('thyroid', 'Tem problema de tireoide?')}
+                  {yn('circulatory', 'Tem problema circulatório?')}
+                  {yn('pregnant', 'Está gestante?')}
+                  {yn('breastfeeding', 'Está amamentando?')}
+                  <Field id="f-otherProblem" label="Algum outro problema que seja necessário nos informar?" optional error={err.otherProblem}>
+                    <textarea id="f-otherProblem" rows={3} maxLength={300} value={form.otherProblem} onChange={text('otherProblem')} />
+                  </Field>
+                </div>
+              )}
+
+              {/* ----------- ETAPA 3: ROTINA ----------- */}
+              {step === 2 && (
+                <div className="anm__fields">
+                  {yn('hadLashExtension', 'Já realizou extensão de cílios anteriormente?')}
+                  {yn('usesEyeProduct', 'Está utilizando algum produto ou medicamento na região dos olhos?', { key: 'eyeProductDetails', label: 'Qual produto ou medicamento?' })}
+                  {yn('wearsMascara', 'Está de rímel hoje?')}
+                  {yn('contactLenses', 'Usa lente de contato?')}
                   <YesNoField
-                    name="hasAllergy"
-                    legend="Possui alguma alergia?"
-                    value={form.hasAllergy}
-                    onChange={(v) => set('hasAllergy', v)}
-                    error={err.hasAllergy}
+                    name="sleepsOnSide"
+                    legend="Tem costume de dormir de lado?"
+                    value={form.sleepsOnSide}
+                    onChange={(v) => set('sleepsOnSide', v)}
+                    error={err.sleepsOnSide}
                     detail={
-                      <Field id="f-allergyDetails" label="Quais alergias você tem?" error={err.allergyDetails}>
-                        <textarea
-                          id="f-allergyDetails"
-                          rows={3}
-                          maxLength={300}
-                          value={form.allergyDetails}
-                          onChange={text('allergyDetails')}
-                          aria-invalid={!!err.allergyDetails}
-                          aria-describedby={err.allergyDetails ? 'f-allergyDetails-err' : undefined}
-                          placeholder="Ex.: esmalte, látex, cola, alimentos…"
-                        />
-                      </Field>
-                    }
-                  />
-                  <YesNoField
-                    name="eyeSensitivity"
-                    legend="Possui sensibilidade na região dos olhos?"
-                    value={form.eyeSensitivity}
-                    onChange={(v) => set('eyeSensitivity', v)}
-                    error={err.eyeSensitivity}
-                    detail={
-                      <Field id="f-eyeSensitivityDetails" label="Se quiser, conte mais" optional error={err.eyeSensitivityDetails}>
-                        <textarea id="f-eyeSensitivityDetails" rows={2} maxLength={300} value={form.eyeSensitivityDetails} onChange={text('eyeSensitivityDetails')} />
-                      </Field>
-                    }
-                  />
-                  <YesNoField
-                    name="allergicReaction"
-                    legend="Já apresentou alguma reação alérgica durante procedimentos estéticos?"
-                    value={form.allergicReaction}
-                    onChange={(v) => set('allergicReaction', v)}
-                    error={err.allergicReaction}
-                    detail={
-                      <Field id="f-allergicReactionDetails" label="Se quiser, conte mais" optional error={err.allergicReactionDetails}>
-                        <textarea id="f-allergicReactionDetails" rows={2} maxLength={300} value={form.allergicReactionDetails} onChange={text('allergicReactionDetails')} />
-                      </Field>
-                    }
-                  />
-                  <YesNoField
-                    name="eyeCondition"
-                    legend="Possui alguma condição ocular que considere importante informar?"
-                    value={form.eyeCondition}
-                    onChange={(v) => set('eyeCondition', v)}
-                    error={err.eyeCondition}
-                    detail={
-                      <Field id="f-eyeConditionDetails" label="Se quiser, conte mais" optional error={err.eyeConditionDetails}>
-                        <textarea id="f-eyeConditionDetails" rows={2} maxLength={300} value={form.eyeConditionDetails} onChange={text('eyeConditionDetails')} />
-                      </Field>
-                    }
-                  />
-                  <YesNoField
-                    name="hadLashExtension"
-                    legend="Já realizou extensão de cílios anteriormente?"
-                    value={form.hadLashExtension}
-                    onChange={(v) => set('hadLashExtension', v)}
-                    error={err.hadLashExtension}
-                  />
-                  <YesNoField
-                    name="usesEyeProduct"
-                    legend="Está utilizando algum produto ou medicamento na região dos olhos?"
-                    value={form.usesEyeProduct}
-                    onChange={(v) => set('usesEyeProduct', v)}
-                    error={err.usesEyeProduct}
-                    detail={
-                      <Field id="f-eyeProductDetails" label="Qual produto ou medicamento?" error={err.eyeProductDetails}>
-                        <textarea
-                          id="f-eyeProductDetails"
-                          rows={2}
-                          maxLength={300}
-                          value={form.eyeProductDetails}
-                          onChange={text('eyeProductDetails')}
-                          aria-invalid={!!err.eyeProductDetails}
-                          aria-describedby={err.eyeProductDetails ? 'f-eyeProductDetails-err' : undefined}
-                        />
-                      </Field>
+                      <div className={`yn ${err.sleepSide ? 'has-error' : ''}`}>
+                        <p className="yn__sub">Qual lado?</p>
+                        <div className="yn__opts">
+                          {(['esquerdo', 'direito', 'ambos'] as const).map((v) => (
+                            <label key={v} className={`yn__opt ${form.sleepSide === v ? 'is-on' : ''}`}>
+                              <input type="radio" name="sleepSide" value={v} checked={form.sleepSide === v} onChange={() => set('sleepSide', v)} data-field="sleepSide" />
+                              <span>{v === 'esquerdo' ? 'Esquerdo' : v === 'direito' ? 'Direito' : 'Ambos'}</span>
+                            </label>
+                          ))}
+                        </div>
+                        {err.sleepSide && (
+                          <p className="field__error" id="sleepSide-err" role="alert">
+                            {err.sleepSide}
+                          </p>
+                        )}
+                      </div>
                     }
                   />
                 </div>
               )}
 
-              {/* ----------- ETAPA 3 ----------- */}
-              {step === 2 && (
+              {/* ----------- ETAPA 4: CONFIRMAÇÕES ----------- */}
+              {step === 3 && (
                 <div className="anm__fields">
-                  <div className={`check ${err.consentTruth ? 'has-error' : ''}`}>
-                    <label>
-                      <input
-                        id="f-consentTruth"
-                        type="checkbox"
-                        checked={form.consentTruth}
-                        onChange={(e) => set('consentTruth', e.target.checked)}
-                        aria-invalid={!!err.consentTruth}
-                        aria-describedby={err.consentTruth ? 'f-consentTruth-err' : undefined}
-                      />
-                      <span className="check__box" aria-hidden="true" />
-                      <span>Confirmo que as informações fornecidas são verdadeiras.</span>
-                    </label>
-                    {err.consentTruth && (
-                      <p className="field__error" id="f-consentTruth-err" role="alert">
-                        {err.consentTruth}
-                      </p>
-                    )}
-                  </div>
-                  <div className={`check ${err.consentData ? 'has-error' : ''}`}>
-                    <label>
-                      <input
-                        id="f-consentData"
-                        type="checkbox"
-                        checked={form.consentData}
-                        onChange={(e) => set('consentData', e.target.checked)}
-                        aria-invalid={!!err.consentData}
-                        aria-describedby={err.consentData ? 'f-consentData-err' : undefined}
-                      />
-                      <span className="check__box" aria-hidden="true" />
-                      <span>
-                        Autorizo o tratamento dos meus dados para fins de atendimento e segurança do procedimento, conforme a{' '}
-                        <Link to="/privacidade" target="_blank" rel="noopener">
-                          política de privacidade
-                        </Link>
-                        .
-                      </span>
-                    </label>
-                    {err.consentData && (
-                      <p className="field__error" id="f-consentData-err" role="alert">
-                        {err.consentData}
-                      </p>
-                    )}
-                  </div>
+                  {check('consentTruth', 'Declaro que as informações fornecidas são verdadeiras, não cabendo à profissional qualquer responsabilidade por informações omitidas.')}
+                  {check('consentCare', 'Comprometo-me a seguir todos os cuidados necessários após o procedimento.')}
+                  {check(
+                    'consentData',
+                    <>
+                      Autorizo o tratamento dos meus dados para fins de atendimento e segurança do procedimento, conforme a{' '}
+                      <Link to="/privacidade" target="_blank" rel="noopener">
+                        política de privacidade
+                      </Link>
+                      .
+                    </>,
+                  )}
+                  {check('consentPhoto', 'Opcional: autorizo o registro fotográfico do trabalho (antes e depois) para documentação e divulgação em redes sociais e materiais publicitários, sem custo. Posso mudar de ideia quando quiser.')}
 
                   <p className="anm__legal">
-                    Estas são informações de saúde, consideradas dados pessoais sensíveis. Ficam armazenadas com acesso restrito à
-                    profissional e não são usadas para diagnóstico nem para liberar ou negar procedimentos automaticamente: a
-                    avaliação é sempre feita pela Sari.
+                    Estas são informações de saúde, consideradas dados pessoais sensíveis. Elas seguem direto para o WhatsApp da Sari, são
+                    usadas só para o seu atendimento e não servem para diagnóstico nem para liberar ou negar procedimentos
+                    automaticamente: a avaliação é sempre feita pela Sari.
                   </p>
                 </div>
               )}

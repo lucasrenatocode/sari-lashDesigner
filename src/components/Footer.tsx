@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
-import { INSTAGRAM_HANDLE, WHATSAPP_DISPLAY, whatsappLink } from '../config'
+import { ADDRESS_LINE, CITY_LINE, INSTAGRAM_HANDLE, MAPS_LINK, WHATSAPP_DISPLAY, whatsappLink } from '../config'
 import { BowScatter, CrownIcon } from './art/Studio'
-import { InstagramIcon, WhatsAppIcon, ClockIcon, BowIcon } from './art/Ornaments'
+import { InstagramIcon, WhatsAppIcon, ClockIcon, BowIcon, PinIcon } from './art/Ornaments'
 import '../styles/footer.css'
 
 export function Footer() {
@@ -49,6 +49,14 @@ export function Footer() {
               <InstagramIcon />
               <a href={`https://instagram.com/${INSTAGRAM_HANDLE}`} target="_blank" rel="noopener noreferrer">
                 @{INSTAGRAM_HANDLE}
+              </a>
+            </li>
+            <li>
+              <PinIcon />
+              <a href={MAPS_LINK} target="_blank" rel="noopener noreferrer">
+                {ADDRESS_LINE}
+                <br />
+                {CITY_LINE}
               </a>
             </li>
           </ul>

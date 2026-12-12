@@ -4,7 +4,12 @@
  */
 export const WHATSAPP_NUMBER = '5516920016125' // +55 16 92001-6125
 export const WHATSAPP_DISPLAY = '(16) 92001-6125'
-export const INSTAGRAM_HANDLE = 'sarii.duartee'
+export const INSTAGRAM_HANDLE = 'sarieleduartebeauty'
+export const ADDRESS_LINE = 'Fioravante Taglialatela, 17 — Jardim Mariana'
+export const CITY_LINE = 'Ibaté – SP · CEP 14817-044'
+export const MAPS_LINK =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent('Fioravante Taglialatela, 17, Jardim Mariana, Ibaté - SP, 14817-044')
 export const PROFESSIONAL_NAME = 'Sari Duarte'
 
 /** Versão do texto de consentimento exibido na ficha — gravada junto com cada envio. */

@@ -28,14 +28,15 @@ export default function Privacy() {
         <h2>2. Quais dados coletamos</h2>
         <p>Na ficha de anamnese, coletamos:</p>
         <ul>
-          <li>Nome completo, idade e telefone/WhatsApp;</li>
+          <li>nome completo, idade e telefone/WhatsApp, além de e-mail, endereço, RG e CPF, que são opcionais;</li>
           <li>a técnica de interesse e a preferência de dia e horário;</li>
           <li>
-            informações de saúde, que são <b>dados pessoais sensíveis</b>: alergias, sensibilidade na região dos olhos, reações
-            alérgicas anteriores, condições oculares, histórico de extensão de cílios e uso de produtos ou medicamentos na região
-            dos olhos;
+            informações de saúde, que são <b>dados pessoais sensíveis</b>: tratamento médico, procedimentos recentes nos olhos,
+            alergias, condições oculares, sensibilidade, reações alérgicas anteriores, câncer, tireoide, problemas circulatórios,
+            gestação e amamentação, além de histórico de extensão de cílios, uso de produtos ou medicamentos, rímel, lentes de
+            contato e lado em que costuma dormir;
           </li>
-          <li>o seu aceite, que consta no texto da própria mensagem enviada.</li>
+          <li>o seu aceite, incluindo a autorização opcional de uso de fotos, que consta no texto da própria mensagem enviada.</li>
         </ul>
 
         <h2>3. Para que usamos</h2>

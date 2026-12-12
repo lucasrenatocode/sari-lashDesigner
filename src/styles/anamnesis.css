@@ -428,3 +428,9 @@
     flex: 1;
   }
 }
+
+.yn__sub {
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+}

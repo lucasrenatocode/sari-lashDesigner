@@ -26,6 +26,10 @@ export const FAQ: FaqItem[] = [
     a: 'A ficha reúne informações sobre alergias, sensibilidade e histórico na região dos olhos, para que a Sari conheça você antes do atendimento. Ela é uma etapa obrigatória antes de agendar e não substitui a avaliação da profissional.',
   },
   {
+    q: 'Onde fica o estúdio?',
+    a: 'Em Ibaté – SP: Fioravante Taglialatela, 17, Jardim Mariana, CEP 14817-044.',
+  },
+  {
     q: 'Como agendo meu horário?',
     a: 'Preencha a ficha de anamnese no final da página. Ao concluir, o WhatsApp da Sari abre com as suas respostas prontas: é só enviar e combinar o horário. O atendimento é somente com horário marcado.',
   },
