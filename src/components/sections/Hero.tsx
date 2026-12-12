@@ -209,7 +209,7 @@ export function Hero() {
               aplicação a partir de <b>R$ {minPrice}</b>
             </span>
             <span>
-              manutenção em <b>até 15 dias</b>
+              manutenção em <b>até 21 dias</b>
             </span>
           </p>
         </div>
