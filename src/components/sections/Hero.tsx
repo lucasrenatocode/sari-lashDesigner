@@ -178,7 +178,7 @@ export function Hero() {
 
       <div className="container hero__inner">
         <div className="hero__copy">
-          <img className="hero__logo" src="/images/logo-sari-duarte-lash.png" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="1000" height="667" />
+          <img className="hero__logo" src="/images/logo-sari-duarte-lash.webp" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="700" height="467" />
           <h1 className="display" id="hero-title">
             <span className="hero__line">
               <span>Realce a sua</span>

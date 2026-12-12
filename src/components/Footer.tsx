@@ -19,7 +19,7 @@ export function Footer() {
       />
       <div className="container footer__grid">
         <div className="footer__brand">
-          <img className="footer__logo-img" src="/images/logo-sari-duarte-lash.png" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="1000" height="667" loading="lazy" />
+          <img className="footer__logo-img" src="/images/logo-sari-duarte-lash.webp" alt="Sari Duarte Lash — estúdio de extensão de cílios" width="700" height="467" loading="lazy" />
           <p>Extensão de cílios com durabilidade, conforto e elegância.</p>
           <div className="footer__social">
             <a href={whatsappLink('Olá, Sari!')} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">

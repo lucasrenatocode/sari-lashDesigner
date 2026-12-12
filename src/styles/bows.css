@@ -20,17 +20,11 @@
 .sbow {
   position: absolute;
   display: block;
-  animation: sbow-float 7s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-  filter: drop-shadow(0 6px 8px rgba(13, 7, 8, 0.28));
 }
 .sbow svg {
   display: block;
   width: 100%;
   height: auto;
-}
-.bowscatter--dark .sbow {
-  filter: drop-shadow(0 0 10px rgba(227, 201, 141, 0.32));
 }
 .bowscatter--dark .sbow svg path[stroke],
 .bowscatter--dark .sbow svg rect[stroke] {
